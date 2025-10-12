@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35506.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SevenOClock.AuthAPI", "SevenOClock.AuthAPI\SevenOClock.AuthAPI.csproj", "{C643DD63-73A7-4508-AFA9-06A3B792BBA9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SevenOClock.AuthAPI.Domain", "SevenOClock.AuthAPI.Domain\SevenOClock.AuthAPI.Domain.csproj", "{12F86616-3C25-4670-ADB6-04872D48A991}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SevenOClock.AuthAPI.Application", "SevenOClock.AuthAPI.Application\SevenOClock.AuthAPI.Application.csproj", "{4E8391F2-ABD0-4A5C-AC40-EA09BB430B1B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SevenOClock.AuthAPI.Infrastructure", "SevenOClock.AuthAPI.Infrastructure\SevenOClock.AuthAPI.Infrastructure.csproj", "{55067696-0D7F-4906-A39D-E3466E8FDB77}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C643DD63-73A7-4508-AFA9-06A3B792BBA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C643DD63-73A7-4508-AFA9-06A3B792BBA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C643DD63-73A7-4508-AFA9-06A3B792BBA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C643DD63-73A7-4508-AFA9-06A3B792BBA9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12F86616-3C25-4670-ADB6-04872D48A991}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12F86616-3C25-4670-ADB6-04872D48A991}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12F86616-3C25-4670-ADB6-04872D48A991}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12F86616-3C25-4670-ADB6-04872D48A991}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E8391F2-ABD0-4A5C-AC40-EA09BB430B1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E8391F2-ABD0-4A5C-AC40-EA09BB430B1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E8391F2-ABD0-4A5C-AC40-EA09BB430B1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E8391F2-ABD0-4A5C-AC40-EA09BB430B1B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55067696-0D7F-4906-A39D-E3466E8FDB77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55067696-0D7F-4906-A39D-E3466E8FDB77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55067696-0D7F-4906-A39D-E3466E8FDB77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55067696-0D7F-4906-A39D-E3466E8FDB77}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
