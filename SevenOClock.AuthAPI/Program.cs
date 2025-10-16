@@ -50,7 +50,7 @@ builder.Services.AddSingleton<IMessageBus>(sp =>
 // JWT auth
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 
-// SMS sender (заглушка)
+// SMS sender (пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ)
 if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddScoped<ISmsSender, StubSmsSender>();
@@ -85,4 +85,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
 
