@@ -16,7 +16,7 @@ build_and_pack_for_octopus:
   script:
     - |
       dotnet tool install Octopus.DotNet.Cli --global || true
-      export PATH="$PATH:$HOME/.dotnet/tools" 
+      
       if [ -z "${CI_COMMIT_TAG}" ]; then
         echo "ERROR: MUST HAVE TAG"
         exit 1
@@ -30,14 +30,15 @@ build_and_pack_for_octopus:
         -p:Version=${APP_VERSION} \
         -o ./publish
 
-      octo pack \
+      dotnet-octo pack \
         --id=SevenOClock.AuthAPI \
         --version=${APP_VERSION} \
         --format=Zip \
         --basePath=./publish \
         --outFolder=./artifacts
 
-      octo push \
+
+      dotnet-octo push \
         --package=./artifacts/SevenOClock.AuthAPI.${APP_VERSION}.zip \
         --server=${OCTOPUS_URL} \
         --apiKey=${OCTOPUS_API_KEY}
