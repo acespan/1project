@@ -16,7 +16,7 @@ build_and_pack_for_octopus:
   script:
     - |
       dotnet tool install Octopus.DotNet.Cli --global
-      
+      export PATH="$PATH:$HOME/.dotnet/tools"
       if [ -z "${CI_COMMIT_TAG}" ]; then
         echo "ERROR: MUST HAVE TAG"
         exit 1
