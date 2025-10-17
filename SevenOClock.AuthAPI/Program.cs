@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Serilog.Sinks.Grafana.Loki;
 using SevenOClock.AuthAPI.Application.Abstractions;
+using SevenOClock.AuthAPI.Application.UseCases;
 using SevenOClock.AuthAPI.Domain.Entity;
 using SevenOClock.AuthAPI.Infrastructure.DataBaseContext;
 using SevenOClock.AuthAPI.Infrastructure.Messaging;
@@ -14,7 +15,13 @@ using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
 // Serilog + Loki
 builder.Host.UseSerilog((ctx, lc) => lc
     .Enrich.FromLogContext()
@@ -28,6 +35,9 @@ builder.Host.UseSerilog((ctx, lc) => lc
         }
     )
 );
+
+builder.Services.AddScoped<RequestOtp>();
+builder.Services.AddScoped<VerifyOtpAndIssueToken>();
 
 // PostgreSQL + Identity
 builder.Services.AddDbContext<AuthDbContext>(opt =>
@@ -43,9 +53,15 @@ builder.Services.AddScoped<IOtpService, RedisOtpService>();
 
 // RabbitMQ
 builder.Services.AddSingleton<IMessageBus>(sp =>
-    new RabbitMqMessageBus(
-        host: builder.Configuration["RabbitMQ:Host"]!,
-        exchange: builder.Configuration["RabbitMQ:Exchange"]!));
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+    return new RabbitMqMessageBus(
+        config["RabbitMQ:Host"],
+        config["RabbitMQ:Exchange"]
+    );
+});
+
+
 
 // JWT auth
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
@@ -70,13 +86,16 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+app.UseCors("AllowAll");
 // Configure the HTTP request pipeline.
 //if (app.Environment.IsDevelopment())
 //{
+
+
 app.UseSwagger();
 app.UseSwaggerUI();
 //}
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 app.UseAuthorization();
 

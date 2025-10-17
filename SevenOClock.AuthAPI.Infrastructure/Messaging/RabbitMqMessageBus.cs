@@ -29,7 +29,7 @@ namespace SevenOClock.AuthAPI.Infrastructure.Messaging
             _ch = _conn.CreateModel();
 
             _exchange = exchange;
-            _ch.ExchangeDeclare(exchange: _exchange, type: ExchangeType.Topic, durable: true);
+            _ch.ExchangeDeclare(exchange: _exchange, type: ExchangeType.Direct, durable: true);
         }
 
         public Task PublishAsync(UserCreatedIntegrationEvent evt, string routingKey = "users.created")

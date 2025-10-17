@@ -3,6 +3,8 @@ using SevenOClock.AuthAPI.Application.UseCases;
 
 namespace SevenOClock.AuthAPI.Controllers
 {
+    [ApiController]
+    [Route("api/[controller]")]
     public class AuthController : ControllerBase
     {
         [HttpPost("request-otp")]
