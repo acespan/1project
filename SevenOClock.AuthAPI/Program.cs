@@ -51,17 +51,17 @@ builder.Services.AddSingleton<IMessageBus>(sp =>
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 
 // SMS sender (��������)
-if (builder.Environment.IsDevelopment())
-{
+//if (builder.Environment.IsDevelopment())
+//{
     builder.Services.AddScoped<ISmsSender, StubSmsSender>();
-}
-else
-{
-    builder.Services.AddHttpClient<ISmsSender, DevinoSmsSender>(client =>
-    {
-        client.BaseAddress = new Uri(builder.Configuration["Sms:BaseUrl"]!);
-    });
-}
+//}
+//else
+//{
+//    builder.Services.AddHttpClient<ISmsSender, DevinoSmsSender>(client =>
+//    {
+//        client.BaseAddress = new Uri(builder.Configuration["Sms:BaseUrl"]!);
+//    });
+//}
 
 
 builder.Services.AddControllers();
